@@ -118,6 +118,13 @@
         .fa-details > summary::-webkit-details-marker { display: none; }
         .fa-details[open] .fa-chev { transform: rotate(180deg); }
         @media (prefers-reduced-motion: reduce){ .scroll-cue__dot{ animation:none; opacity:.9 } }
+        .plx { position:absolute; left:0; top:-12%; width:100%; height:124%; object-fit:cover; will-change:transform; }
+        .hero-stack { display:grid; }
+        .hero-slide { grid-area:1/1; position:relative; display:flex; align-items:center; opacity:0; visibility:hidden; transition:opacity 1s ease, visibility 0s linear 1s; }
+        .hero-slide.is-active { opacity:1; visibility:visible; transition:opacity 1s ease; }
+        .hero-dots button { width:10px; height:10px; border-radius:9999px; background:rgba(255,255,255,.45); transition:all .3s ease; }
+        .hero-dots button[aria-current="true"] { width:30px; background:#EA8512; }
+        @media (prefers-reduced-motion: reduce){ .hero-slide{ transition:none } }
     </style>
 </head>
 <body class="bg-background text-on-background font-body-md overflow-x-hidden selection:bg-terracotta/10 selection:text-terracotta">
@@ -156,15 +163,30 @@
 </div>
 <main>
 <!-- Hero -->
-<section class="relative min-h-[90vh] flex items-center pt-32 pb-16 overflow-hidden" id="top">
+<section class="relative min-h-[90vh] overflow-hidden hero-stack" id="top" data-hero aria-roledescription="carousel" aria-label="Highlights">
+<div class="hero-slide is-active">
 <div class="absolute inset-0 z-0"><img alt="Honeybee on a flower" class="w-full h-full object-cover hero-bg" src="../assets/img/bee-flower.jpg"/><div class="absolute inset-0 bg-gradient-to-r from-espresso/90 via-espresso/50 to-transparent"></div></div>
-<div class="max-w-[1180px] mx-auto px-7 relative z-10 w-full">
+<div class="max-w-[1180px] mx-auto px-7 relative z-10 w-full pt-32 pb-24">
 <div class="max-w-3xl">
 <h1 class="font-display-hero text-display-hero-mobile md:text-display-hero text-white mb-8 leading-[1.05]">Building the future of beekeeping, <span class="text-amber">together.</span></h1>
 <p class="font-body-lede text-white/85 mb-10 max-w-2xl">The Apiculture Foundation works to reveal the value of bees and bee products through science, to build public awareness of colony losses and to contribute to the future of beekeeping.</p>
 <div class="flex flex-wrap gap-4"><a class="bg-amber text-espresso px-9 py-4 rounded-full font-bold text-lg hover:shadow-xl hover:-translate-y-1 transition-all" href="#faaliyet">Our Areas of Work</a><a class="hidden sm:inline-block bg-white/10 border border-white/20 text-white px-9 py-4 rounded-full font-bold text-lg hover:bg-white/20 backdrop-blur-md transition-all" href="#hakkimizda">About the Foundation</a></div>
 </div>
 </div>
+</div>
+<div class="hero-slide" aria-hidden="true" inert>
+<div class="absolute inset-0 z-0"><img alt="Beekeeper holding a honeycomb frame" class="w-full h-full object-cover" src="../assets/img/arici-cerceve-tarla.jpg" loading="lazy"/><div class="absolute inset-0 bg-gradient-to-r from-espresso/95 via-espresso/80 to-espresso/50 md:via-espresso/70 md:to-espresso/10"></div></div>
+<a href="projects.html#kovan-sahiplenme" class="absolute inset-0 z-[5]" tabindex="-1" aria-hidden="true"></a>
+<div class="max-w-[1180px] mx-auto px-7 relative z-10 w-full pt-32 pb-24 pointer-events-none">
+<div class="max-w-3xl">
+<p class="text-amber font-semibold text-lg mb-5">In cooperation with APIHOUSE</p>
+<h2 class="font-display-hero text-display-hero-mobile md:text-display-hero text-white mb-8 leading-[1.05]">Adopt a hive, <span class="text-amber">support the bees.</span></h2>
+<p class="font-body-lede text-white/85 mb-10 max-w-2xl">In the Hive Adoption Programme, every adoption gives a school beekeeping club a hive and a beekeeper’s support.</p>
+<a class="pointer-events-auto inline-flex items-center gap-2 bg-amber text-espresso px-9 py-4 rounded-full font-bold text-lg hover:shadow-xl hover:-translate-y-1 transition-all group" href="projects.html#kovan-sahiplenme">Explore the Project <span class="material-symbols-outlined text-[20px] group-hover:translate-x-1 transition-transform">arrow_forward</span></a>
+</div>
+</div>
+</div>
+<div class="absolute inset-x-0 bottom-8 z-20"><div class="max-w-[1180px] mx-auto px-7 flex items-center gap-2.5 hero-dots"><button type="button" aria-label="Slide 1: Apiculture Foundation"></button><button type="button" aria-label="Slide 2: Hive Adoption Programme"></button></div></div>
 <a href="#hakkimizda" class="scroll-cue hidden md:flex" aria-label="Scroll down"><span class="scroll-cue__track"><span class="scroll-cue__dot"></span></span></a>
 </section>
 <!-- Vakıf Hakkında -->
@@ -197,6 +219,8 @@
 <div class="mt-14 text-center reveal-on-scroll"><a href="areas-of-work.html" class="inline-flex items-center gap-2 border border-terracotta text-terracotta px-8 py-4 rounded-full font-bold hover:bg-terracotta hover:text-white transition-all group">Our Areas of Work <span class="material-symbols-outlined text-[20px] group-hover:translate-x-1 transition-transform">arrow_forward</span></a></div>
 </div>
 </section>
+<!-- Fotoğraf bandı -->
+<div class="relative h-[38vh] min-h-[260px] max-h-[460px] overflow-hidden" aria-hidden="true"><img src="../assets/img/arici-cerceve-gokyuzu.jpg" alt="" loading="lazy" class="plx"/></div>
 <!-- Gençlik & Uluslararası Temsil -->
 <section class="py-32 bg-gradient-to-b from-night to-[#57130d] text-white overflow-hidden" id="genclik">
 <div class="max-w-[1180px] mx-auto px-7">
@@ -223,7 +247,7 @@
 </div>
 </section>
 <!-- Apikültür Gelecek -->
-<section class="relative isolate overflow-hidden py-32 text-white" id="gelecek"><div class="absolute inset-0 -z-10" aria-hidden="true"><img src="../assets/img/youth-frame.jpg" alt="" class="w-full h-full object-cover" loading="lazy" style="filter:blur(6px);transform:scale(1.1)"/><div class="absolute inset-0" style="background:linear-gradient(160deg, rgba(51,38,27,0.94), rgba(40,29,20,0.91) 55%, rgba(28,20,13,0.95))"></div></div>
+<section class="relative isolate overflow-hidden py-32 text-white" id="gelecek"><div class="absolute inset-0 -z-10" aria-hidden="true"><img src="../assets/img/arici-cerceve-eldiven.jpg" alt="" class="plx" loading="lazy" style="filter:blur(2px)"/><div class="absolute inset-0" style="background:linear-gradient(160deg, rgba(51,38,27,0.90), rgba(40,29,20,0.82) 55%, rgba(28,20,13,0.92))"></div></div>
 <div class="max-w-[1180px] mx-auto px-7 grid lg:grid-cols-12 gap-12 lg:gap-16 items-start">
 <div class="lg:col-span-6 reveal-on-scroll">
 <h2 class="font-headline-lg text-4xl md:text-5xl leading-[1.12] mb-6">Apiculture Future</h2>
@@ -238,15 +262,18 @@
 <div class="max-w-[1180px] mx-auto px-7">
 <div class="max-w-3xl mb-16 reveal-on-scroll"><h2 class="font-headline-lg text-4xl md:text-5xl text-espresso leading-[1.12]">Turning our purpose into action.</h2></div>
 <div class="flex md:grid md:grid-cols-2 lg:grid-cols-6 gap-6 md:gap-8 overflow-x-auto md:overflow-visible snap-x snap-mandatory md:snap-none -mx-7 px-7 md:mx-0 md:px-0 pb-4 md:pb-0 hide-scrollbar">
+<a href="projects.html#kovan-sahiplenme" class="group block reveal-on-scroll shrink-0 basis-[80%] sm:basis-[46%] md:basis-auto snap-start lg:col-span-2"><div class="overflow-hidden rounded-2xl mb-6 h-72 relative"><img alt="Beekeeper holding a honeycomb frame" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700" src="../assets/img/arici-cerceve-tarla.jpg"/><span class="absolute top-4 right-4 text-[11px] font-bold px-3 py-1 rounded-full bg-white/90 text-espresso">New</span></div><h3 class="font-headline-md text-xl mb-3 text-espresso">Hive Adoption Programme</h3><span class="mt-4 inline-flex items-center gap-1.5 text-terracotta text-sm font-bold">Explore the Project <span class="material-symbols-outlined text-[18px] group-hover:translate-x-1 transition-transform">arrow_forward</span></span></a>
 <a href="projects.html#ari-dostum" class="group block reveal-on-scroll shrink-0 basis-[80%] sm:basis-[46%] md:basis-auto snap-start lg:col-span-2"><div class="overflow-hidden rounded-2xl mb-6 h-72 relative"><img alt="Hand holding a honeycomb frame" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700" src="../assets/img/p1-bee-friend.jpg"/><span class="absolute top-4 right-4 text-[11px] font-bold px-3 py-1 rounded-full bg-white/90 text-espresso">Ongoing</span></div><h3 class="font-headline-md text-xl mb-3 text-espresso">Would You Be My Bee Friend?</h3><span class="mt-4 inline-flex items-center gap-1.5 text-terracotta text-sm font-bold">Explore the Project <span class="material-symbols-outlined text-[18px] group-hover:translate-x-1 transition-transform">arrow_forward</span></span></a>
 <a href="projects.html#ari-koridoru" class="group block reveal-on-scroll shrink-0 basis-[80%] sm:basis-[46%] md:basis-auto snap-start lg:col-span-2"><div class="overflow-hidden rounded-2xl mb-6 h-72 relative"><img alt="Purple lavender field" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700" src="../assets/img/p3-corridor-lavender.jpg"/><span class="absolute top-4 right-4 text-[11px] font-bold px-3 py-1 rounded-full bg-white/90 text-espresso">Planning</span></div><h3 class="font-headline-md text-xl mb-3 text-espresso">Türkiye Bee Corridor</h3><span class="mt-4 inline-flex items-center gap-1.5 text-terracotta text-sm font-bold">Explore the Project <span class="material-symbols-outlined text-[18px] group-hover:translate-x-1 transition-transform">arrow_forward</span></span></a>
 <a href="projects.html#kadin-genc-arici" class="group block reveal-on-scroll shrink-0 basis-[80%] sm:basis-[46%] md:basis-auto snap-start lg:col-span-2"><div class="overflow-hidden rounded-2xl mb-6 h-72 relative"><img alt="Beekeeper at the hive" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700" src="../assets/img/p4-women-planting.jpg"/><span class="absolute top-4 right-4 text-[11px] font-bold px-3 py-1 rounded-full bg-white/90 text-espresso">In development</span></div><h3 class="font-headline-md text-xl mb-3 text-espresso">Women &amp; Young Beekeepers Programme</h3><span class="mt-4 inline-flex items-center gap-1.5 text-terracotta text-sm font-bold">Explore the Project <span class="material-symbols-outlined text-[18px] group-hover:translate-x-1 transition-transform">arrow_forward</span></span></a>
-<a href="projects.html#cografi-isaret" class="group block reveal-on-scroll shrink-0 basis-[80%] sm:basis-[46%] md:basis-auto snap-start lg:col-span-2 lg:col-start-2"><div class="overflow-hidden rounded-2xl mb-6 h-72 relative"><img alt="Honey jar" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700" src="../assets/img/p5-honey-jar.jpg"/><span class="absolute top-4 right-4 text-[11px] font-bold px-3 py-1 rounded-full bg-white/90 text-espresso">In development</span></div><h3 class="font-headline-md text-xl mb-3 text-espresso">Geographical Indications &amp; Local Values</h3><span class="mt-4 inline-flex items-center gap-1.5 text-terracotta text-sm font-bold">Explore the Project <span class="material-symbols-outlined text-[18px] group-hover:translate-x-1 transition-transform">arrow_forward</span></span></a>
+<a href="projects.html#cografi-isaret" class="group block reveal-on-scroll shrink-0 basis-[80%] sm:basis-[46%] md:basis-auto snap-start lg:col-span-2"><div class="overflow-hidden rounded-2xl mb-6 h-72 relative"><img alt="Honey jar" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700" src="../assets/img/p5-honey-jar.jpg"/><span class="absolute top-4 right-4 text-[11px] font-bold px-3 py-1 rounded-full bg-white/90 text-espresso">In development</span></div><h3 class="font-headline-md text-xl mb-3 text-espresso">Geographical Indications &amp; Local Values</h3><span class="mt-4 inline-flex items-center gap-1.5 text-terracotta text-sm font-bold">Explore the Project <span class="material-symbols-outlined text-[18px] group-hover:translate-x-1 transition-transform">arrow_forward</span></span></a>
 <a href="projects.html#apiterapi-apiturizm" class="group block reveal-on-scroll shrink-0 basis-[80%] sm:basis-[46%] md:basis-auto snap-start lg:col-span-2"><div class="overflow-hidden rounded-2xl mb-6 h-72 relative"><img alt="Bees in golden light" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700" src="../assets/img/p6-meadow.jpg"/><span class="absolute top-4 right-4 text-[11px] font-bold px-3 py-1 rounded-full bg-white/90 text-espresso">Research</span></div><h3 class="font-headline-md text-xl mb-3 text-espresso">Apitherapy &amp; Apitourism Research</h3><span class="mt-4 inline-flex items-center gap-1.5 text-terracotta text-sm font-bold">Explore the Project <span class="material-symbols-outlined text-[18px] group-hover:translate-x-1 transition-transform">arrow_forward</span></span></a>
 </div>
 <div class="mt-12 reveal-on-scroll"><a href="projects.html" class="inline-flex items-center gap-2 border border-terracotta text-terracotta px-7 py-3.5 rounded-full font-bold hover:bg-terracotta hover:text-white transition-all group">All Projects <span class="material-symbols-outlined text-[20px] group-hover:translate-x-1 transition-transform">arrow_forward</span></a></div>
 </div>
 </section>
+<!-- Fotoğraf bandı -->
+<div class="relative h-[38vh] min-h-[260px] max-h-[460px] overflow-hidden" aria-hidden="true"><img src="../assets/img/pembe-cicek-ari.jpg" alt="" loading="lazy" class="plx"/></div>
 <!-- Ulusal & Uluslararası İş Birlikleri -->
 <section class="py-28 bg-ekru/30 border-y border-outline-variant/20" id="isbirligi">
 <div class="max-w-[1180px] mx-auto px-7">
@@ -268,7 +295,7 @@
 </div>
 </section>
 <!-- Destek Olun -->
-<section class="relative isolate overflow-hidden py-32 text-white" id="destek"><div class="absolute inset-0 -z-10" aria-hidden="true"><img src="../assets/images.jpg" alt="" class="w-full h-full object-cover" style="filter:blur(7px);transform:scale(1.12)"/><div class="absolute inset-0" style="background:radial-gradient(125% 92% at 50% 42%, rgba(18,10,5,0) 40%, rgba(18,10,5,0.55) 100%), linear-gradient(158deg, rgba(51,38,27,0.90), rgba(40,29,20,0.88) 50%, rgba(28,20,13,0.93))"></div></div>
+<section class="relative isolate overflow-hidden py-32 text-white" id="destek"><div class="absolute inset-0 -z-10" aria-hidden="true"><img src="../assets/img/gunbatimi-arilar.jpg" alt="" class="plx" loading="lazy" style="filter:blur(3px)"/><div class="absolute inset-0" style="background:radial-gradient(125% 92% at 50% 42%, rgba(18,10,5,0) 40%, rgba(18,10,5,0.55) 100%), linear-gradient(158deg, rgba(51,38,27,0.90), rgba(40,29,20,0.88) 50%, rgba(28,20,13,0.93))"></div></div>
 <div class="max-w-[1180px] mx-auto px-7">
 <div class="max-w-2xl mb-14 reveal-on-scroll"><h2 class="font-headline-lg text-4xl md:text-5xl mb-6">Contribute to the future of beekeeping.</h2><p class="text-white/75 text-xl leading-relaxed">You can support the Apiculture Foundation’s work through donations, volunteering, expertise or institutional partnerships.</p></div>
 <div class="grid sm:grid-cols-2 lg:grid-cols-6 gap-x-10 gap-y-10 mb-14 reveal-on-scroll">
@@ -340,5 +367,46 @@
       menuBtn.addEventListener('click', () => setMenu(menuBtn.getAttribute('aria-expanded') !== 'true'));
       mobileMenu.querySelectorAll('a').forEach(a => a.addEventListener('click', () => setMenu(false)));
     }
+</script>
+<script>
+(function(){
+  var rm = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var hs = document.querySelector('[data-hero]');
+  if (hs) {
+    var slides = [].slice.call(hs.querySelectorAll('.hero-slide')), dots = [].slice.call(hs.querySelectorAll('.hero-dots button')), cur = 0, timer = null;
+    var show = function(i){
+      cur = (i + slides.length) % slides.length;
+      slides.forEach(function(s, k){ var on = k === cur; s.classList.toggle('is-active', on); s.setAttribute('aria-hidden', on ? 'false' : 'true'); s.inert = !on; });
+      dots.forEach(function(d, k){ d.setAttribute('aria-current', k === cur ? 'true' : 'false'); });
+    };
+    var stop = function(){ if (timer) { clearInterval(timer); timer = null; } };
+    var play = function(){ if (rm || slides.length < 2) return; stop(); timer = setInterval(function(){ show(cur + 1); }, 8000); };
+    dots.forEach(function(d, k){ d.addEventListener('click', function(){ show(k); play(); }); });
+    hs.addEventListener('mouseenter', stop); hs.addEventListener('mouseleave', play);
+    hs.addEventListener('focusin', stop); hs.addEventListener('focusout', play);
+    var x0 = null;
+    hs.addEventListener('touchstart', function(e){ x0 = e.touches[0].clientX; }, {passive:true});
+    hs.addEventListener('touchend', function(e){ if (x0 === null) return; var dx = e.changedTouches[0].clientX - x0; if (Math.abs(dx) > 50) { show(cur + (dx < 0 ? 1 : -1)); play(); } x0 = null; }, {passive:true});
+    document.addEventListener('visibilitychange', function(){ if (document.hidden) stop(); else play(); });
+    show(0); play();
+  }
+  if (rm) return;
+  var els = [].slice.call(document.querySelectorAll('.plx'));
+  if (!els.length) return;
+  var ticking = false;
+  var upd = function(){
+    var vh = window.innerHeight;
+    els.forEach(function(el){
+      var r = el.parentElement.getBoundingClientRect();
+      if (r.bottom < -100 || r.top > vh + 100) return;
+      var p = (r.top + r.height / 2 - vh / 2) / (vh + r.height);
+      el.style.transform = 'translate3d(0,' + (-p * 18).toFixed(2) + '%,0)';
+    });
+    ticking = false;
+  };
+  window.addEventListener('scroll', function(){ if (!ticking) { ticking = true; requestAnimationFrame(upd); } }, {passive:true});
+  window.addEventListener('resize', upd);
+  upd();
+})();
 </script>
 </body></html>

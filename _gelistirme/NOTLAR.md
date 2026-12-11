@@ -9,6 +9,7 @@ _gelistirme/index_base.html   ─┐
 _gelistirme/build_pages.py     ├─▶ index.html + vakif, faaliyet, genclik, akademi, gelecek, projeler, yonetim (.html) + sitemap.xml
 _gelistirme/gelecek_index.py   │   (Apikültür Gelecek'in ana sayfa/menü/footer eklemeleri)
 _gelistirme/sadelestirme.py    │   (ana sayfanın özet hâli; vizyon, misyon ve beş eksenin kısa metinleri)
+_gelistirme/gorsel.py          │   (giriş slaytı, paralaks arka planlar, fotoğraf bantları, Kovan Sahiplenme kartı)
 _gelistirme/gelecek_page.py   ─┘   (gelecek.html sayfası)
 
 _gelistirme/build_en.py  + en_text.py  ─▶  en/ altındaki İngilizce sayfalar
@@ -95,6 +96,9 @@ Betik çalıştırmaya gerek yoktur. `assets/programlar.json` dosyası (GitHub w
 - **Vizyon, misyon ve beş eksen** kurul onaylı metinlerdir (Kasım 2026). Vizyon: kurul başkanının ilk metni, yalnızca yazım ve anlatım düzeltmeleriyle ("A sürümü", 3 Kasım 2026). Misyon: "amacı ile" çıkarılmış ve dil düzeltmeli hâli; kurulun son onayı bekleniyor. Kaynak: `sadelestirme.py` (`VIZYON`, `MISYON`, `EKSENLER_KISA`) ve `build_pages.py` (`AXES`). Çatı ilke: ekosistemin sürdürülebilirliği. Eksenler ve sayfa çapaları: 01 `koloni-sagligi`, 02 `biyocesitlilik-verimlilik`, 03 `genclik-modern-aricilik`, 04 `etik-aricilik`, 05 `is-birligi`.
 - Header'da EN/TR dil butonu; varsayılan Türkçe, otomatik yönlendirme yok.
 - Apikültür Gelecek: 5 program (Gelecek Bursları, Genç Bilim, Araştır, Dünyaya Açıl, Sahada Gelecek). AKG dokümanları hazır; değerlendirme ve SSS taahhütleri bunlara dayanır. Ayrı "Etki" bölümü yok.
+- **Paralaks:** `.plx` sınıflı görsel, kapsayıcısına göre kaydırmayla hafifçe hareket eder (`gorsel.py` → `GORSEL_JS`). "Hareketi azalt" ayarı açıksa hareket ve otomatik slayt geçişi yok. Yeni bölüm arka planı eklerken görsele `class="plx"` vermek yeterli.
+- **Giriş slaytı:** 2 slayt (vakıf girişi + Kovan Sahiplenme Programı), 8 sn'de bir geçer, fare üzerindeyken durur. Slayt eklemek için `gorsel.py` → `SLAYT2` örneği ve `DOTS`.
+- **Kovan Sahiplenme Programı (APIHOUSE):** Projeler sayfasında ilk sırada, paralel akış (APIHOUSE | Apikültür Vakfı | Birlikte), en altta apihouse.co bağlantısı. Bağış tutarı, belge metni ve imza konusu vakıf ile APIHOUSE arasında netleşince eklenecek; o zamana kadar sitede tutar yazmıyor.
 - Beş eksenin 01–05 numaraları korunur; diğer süs numaraları kaldırıldı. Arıcı eğitimi eksen değil, 03 altında bir çalışma başlığıdır ("ilgili kurum ve birliklerle iş birliği içinde katkı").
 - Arı Dostum Olur Musun? durumu: Devam ediyor. COLOSS uluslararası ağlar listesinde.
 

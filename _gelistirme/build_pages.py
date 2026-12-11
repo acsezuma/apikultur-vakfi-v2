@@ -135,6 +135,7 @@ idx = once(idx, '<li>ICYB</li><li>FAO</li><li>Apimondia</li></ul>', '<li>ICYB</l
 idx = once(idx, 'text-espresso">Tamamlandı</span>', 'text-espresso">Devam ediyor</span>', 'aridostum-durum')
 exec(open(f'{SCR}/gelecek_index.py', encoding='utf-8').read())
 exec(open(f'{SCR}/sadelestirme.py', encoding='utf-8').read())
+exec(open(f'{SCR}/gorsel.py', encoding='utf-8').read())
 open(f"{REPO}/index.html", "w", encoding="utf-8").write(fill_lang(idx, "index.html"))
 print("OK  index.html")
 
@@ -181,7 +182,7 @@ def shell(fname, title, desc, crumb, main):
 def hero(img, crumb, h1, lead, sub, toc, actions=''):
     toc_html = ''
     if toc:
-        cols = {2: 'lg:grid-cols-2', 3: 'lg:grid-cols-3', 4: 'lg:grid-cols-4', 5: 'lg:grid-cols-5'}[len(toc)]
+        cols = {2: 'lg:grid-cols-2', 3: 'lg:grid-cols-3', 4: 'lg:grid-cols-4', 5: 'lg:grid-cols-5', 6: 'lg:grid-cols-3'}[len(toc)]
         toc_html = (f'<ol class="mt-14 md:mt-16 grid gap-x-8 gap-y-5 sm:grid-cols-2 {cols}">' + ''.join(
             f'<li><a href="#{i}" class="group flex items-baseline gap-3 border-t border-white/20 pt-4 hover:border-amber transition-colors">'
             f'<span class="font-headline-md text-white/90 group-hover:text-white leading-snug">{t}</span></a></li>'
@@ -189,7 +190,7 @@ def hero(img, crumb, h1, lead, sub, toc, actions=''):
     sub_html = f'<p class="text-white/70 text-lg leading-relaxed max-w-2xl">{sub}</p>' if sub else ''
     return f'''<!-- Sayfa başı -->
 <section class="relative isolate overflow-hidden pt-40 pb-16 md:pt-48 md:pb-20" id="top">
-<div class="absolute inset-0 -z-10" aria-hidden="true"><img src="{img}" alt="" class="w-full h-full object-cover"/><div class="absolute inset-0" style="background:linear-gradient(100deg, rgba(51,38,27,0.94) 0%, rgba(51,38,27,0.80) 50%, rgba(51,38,27,0.55) 100%)"></div></div>
+<div class="absolute inset-0 -z-10" aria-hidden="true"><img src="{img}" alt="" class="plx"/><div class="absolute inset-0" style="background:linear-gradient(100deg, rgba(51,38,27,0.94) 0%, rgba(51,38,27,0.80) 50%, rgba(51,38,27,0.55) 100%)"></div></div>
 <div class="max-w-[1180px] mx-auto px-7">
 <nav aria-label="Sayfa konumu" class="mb-8"><ol class="flex flex-wrap items-center gap-2 text-sm text-white/60"><li><a class="hover:text-white transition-colors" href="index.html">Ana Sayfa</a></li><li aria-hidden="true">/</li><li class="text-white/90" aria-current="page">{crumb}</li></ol></nav>
 <div class="max-w-3xl">
@@ -333,7 +334,7 @@ main += feature(0, "hikaye", "assets/img/p4-women-planting.jpg", "Kovan başınd
                 + block("Bağımsız bir yapı", "Vakfın kurumsal kimliği, herhangi bir ticari markanın devamı veya uzantısı değildir; kendi amaçları ve organlarıyla faaliyet gösteren bağımsız bir yapıdır."),
                 [("Yönetim &amp; Şeffaflık", "yonetim.html")])
 main += '''<section class="relative isolate overflow-hidden py-28 md:py-36 text-white" id="manifesto">
-<div class="absolute inset-0 -z-10" aria-hidden="true"><img src="assets/img/p6-meadow.jpg" alt="" class="w-full h-full object-cover" loading="lazy"/><div class="absolute inset-0" style="background:linear-gradient(180deg, rgba(51,38,27,0.86), rgba(51,38,27,0.92))"></div></div>
+<div class="absolute inset-0 -z-10" aria-hidden="true"><img src="assets/img/p6-meadow.jpg" alt="" class="plx" loading="lazy"/><div class="absolute inset-0" style="background:linear-gradient(180deg, rgba(51,38,27,0.86), rgba(51,38,27,0.92))"></div></div>
 <div class="max-w-[960px] mx-auto px-7 text-center reveal-on-scroll">
 <p class="font-display-hero text-4xl md:text-6xl leading-[1.1]">Mesele sadece bal değil.<br/><span class="text-white/70">Mesele, yaşamın ta kendisi.</span></p>
 <p class="mt-8 text-white/75 text-lg leading-relaxed max-w-2xl mx-auto">Bir arının çiçekten çiçeğe yolculuğu, koca bir ekosistemi ayakta tutar. Arıcılığı bu bütünün parçası olarak görüyoruz.</p>
@@ -380,7 +381,7 @@ MODEL = [("Arı Dostluk Kovanı", "Her kulüp, okulda tahsis edilen bir Arı Dos
 main += feature(0, "kulupler", "assets/img/p2-club-frame.jpg", "Kovandan çıkarılan petekli çerçeve", "groups", None,
                 "Apikültür Gençlik Kulüpleri",
                 "Okullarda arıcılık, doğa ve polinasyon üzerine öğrenmeyi destekleyen bir kulüp modeli. Gençler arıcılıkla tanışır, doğayı gözlemler ve ekip içinde öğrenir.",
-                ''.join(block(t, p) for t, p in MODEL),
+                ''.join(block(t, p, proj_link("Kovan Sahiplenme Programı", "kovan-sahiplenme") if t == "Destekçiler" else '') for t, p in MODEL),
                 [("Gençlik Kulübü Kurmak İstiyorum", MAILTO + "Gen%C3%A7lik%20Kul%C3%BCb%C3%BC"), ("Kulüplere Destek Olun", MAILTO + "Gen%C3%A7lik%20Kul%C3%BCb%C3%BC%20Deste%C4%9Fi")],
                 extra_top='<h3 class="font-headline-md text-2xl text-espresso mb-2">Kulüp modelinin ana hatları</h3>')
 EVENTS = [("19 Mayıs 2026", "Kulüp başvuruları", "Apikültür Gençlik Kulüpleri için başvurular açıldı. Başvuru için bizimle iletişime geçebilirsiniz."),
@@ -461,9 +462,47 @@ PROJECTS = [
 ]
 main = hero("assets/img/hero-beekeeper.jpg", "Projeler", "Projeler", "Eksenlerimizi sahaya taşıyan çalışmalar.",
             "Kurumlar, uzmanlar, okullar ve kamu kurumlarıyla birlikte projeler geliştirir ve destekleriz.",
-            [(p[0], p[5]) for p in PROJECTS])
+            [("kovan-sahiplenme", "Kovan Sahiplenme Programı")] + [(p[0], p[5]) for p in PROJECTS])
 main += '''<div class="bg-ekru/40 border-b border-outline-variant/30"><div class="max-w-[1180px] mx-auto px-7 py-6 flex gap-4 items-start text-on-surface-variant"><span class="material-symbols-outlined text-terracotta shrink-0">info</span><p>Her projenin süresi, ortakları ve çıktıları yalnızca o projeye ait bilgiler olarak paylaşılır. Bu rakamlar Apikültür Vakfı’nın toplam performansı veya kurumsal etki göstergesi olarak sunulmaz.</p></div></div>
 '''
+# ---- Öne çıkan proje: Kovan Sahiplenme Programı (APIHOUSE iş birliği) ----
+# Paralel akış: APIHOUSE ne yapar | Vakıf ne yapar, altta birlikte ortaya çıkan sonuç, en altta APIHOUSE sitesine bağlantı.
+# Bağış tutarı vakıf ile APIHOUSE arasında netleşince eklenecek; şimdilik tutar yazılmıyor.
+def sutun(baslik, alt, paras, renk, ek=''):
+    return (f'<div class="border-t-2 {renk} pt-7"><h3 class="font-headline-md text-2xl md:text-3xl text-espresso mb-1">{baslik}</h3>'
+            f'<p class="text-sm text-on-surface-variant mb-6">{alt}</p>'
+            + ''.join(f'<p class="text-on-surface-variant text-lg leading-relaxed mb-4">{t}</p>' for t in paras) + ek + '</div>')
+BIRLIKTE = [("Arılar korunur", "Sahiplenilen kovanın bir yıl boyunca bakımı ve sağlık takibi yapılır."),
+            ("Yerel arıcı desteklenir", "Sahiplenme ücretinden bir pay kovanın arıcısına aktarılır."),
+            ("Gençler arıyı tanır", "Okul kulüplerinde gençler arıları kendi kovanlarının başında öğrenir.")]
+KOVAN_SEC = ('<section id="kovan-sahiplenme" class="bg-background">\n'
+    '<div class="relative h-[52vh] min-h-[340px] max-h-[560px] overflow-hidden flex items-end">'
+    '<img src="assets/img/arici-cerceve-tarla.jpg" alt="Petekli çerçeveyi tutan arıcı" class="plx"/>'
+    '<div class="absolute inset-0" style="background:linear-gradient(0deg, rgba(51,38,27,0.88), rgba(51,38,27,0.25) 70%)"></div>'
+    '<div class="relative max-w-[1180px] mx-auto px-7 w-full pb-12 text-white reveal-on-scroll">'
+    '<p class="text-amber font-semibold text-lg mb-3">APIHOUSE iş birliğiyle</p>'
+    '<h2 class="font-headline-lg text-4xl md:text-6xl leading-[1.08]">Kovan Sahiplenme Programı</h2></div></div>\n'
+    '<div class="max-w-[1180px] mx-auto px-7 py-20 md:py-24">\n'
+    '<div class="grid lg:grid-cols-2 gap-12 lg:gap-16 reveal-on-scroll">'
+    + sutun("APIHOUSE", "Çevresel ve sosyal etki girişimi",
+            ["APIHOUSE, Apikültür Vakfı ile iş birliği içinde çalışan bir çevresel ve sosyal etki girişimidir. Arıların korunması, arıcılık kültürünün yaşatılması ve ekolojik farkındalığın artırılması konusunda vakfın değerlerini paylaşır.",
+             "Kurumsal Kovan Sahiplenme ve Bireysel Arı Kolonisi Sahiplenme projeleriyle arıların korunmasına ve yerel arıcıların desteklenmesine katkı sağlar, arıların dünyasını daha geniş kitlelerle buluşturur.",
+             "Arılar hakkında bilinçlendirme eğitimleri düzenler; gençlerde ekolojik farkındalık oluşturmayı ve yeni nesil arı elçileri yetiştirmeyi hedefler."], "border-amber")
+    + sutun("Apikültür Vakfı", "Programdaki katkımız",
+            ["Her kovan sahiplenmesi, bir okuldaki arıcılık kulübüne karşılık gelir. Sahiplenme kapsamında kulübe bir kovan ve arıcı desteği sağlanır.",
+             "Kulüpler, okullar ve Apikültür Vakfı iş birliğiyle kurulur. Kulüplerde yürütülen çalışmalar programın yıl sonu raporunda paylaşılır.",
+             "Sahiplenmelerden vakfa aktarılan bağışlar, vakfın gençlik ve eğitim çalışmalarına destek olur."], "border-terracotta",
+            f'<a class="mt-2 inline-flex items-center gap-2 text-terracotta font-bold group" href="genclik.html#kulupler">Apikültür Gençlik Kulüpleri {ARROW}</a>')
+    + '</div>\n'
+    '<div class="mt-16 rounded-3xl bg-ekru/50 border border-outline-variant/30 p-8 md:p-10 reveal-on-scroll">'
+    '<h3 class="font-headline-md text-2xl text-espresso mb-8">Birlikte</h3><div class="grid md:grid-cols-3 gap-8">'
+    + ''.join(f'<div><h4 class="font-headline-md text-xl text-espresso mb-2">{t}</h4><p class="text-on-surface-variant leading-relaxed">{p}</p></div>' for t, p in BIRLIKTE)
+    + '</div></div>\n'
+    '<p class="mt-12 text-on-surface-variant text-lg reveal-on-scroll">Programın ayrıntıları ve kovan sahiplenmek için '
+    '<a class="inline-flex items-center gap-1 text-terracotta font-bold hover:underline underline-offset-4" href="https://apihouse.co" target="_blank" rel="noopener">APIHOUSE’un sitesini ziyaret edin'
+    '<span class="material-symbols-outlined text-[18px]">arrow_outward</span></a></p>\n'
+    '</div>\n</section>\n')
+main += KOVAN_SEC
 for k, p in enumerate(PROJECTS):
     info = block("İlgili faaliyet ekseni", f'<a class="text-terracotta font-semibold hover:underline underline-offset-4" href="faaliyet.html#{p[8][1]}">{p[8][0]}</a>')
     from urllib.parse import quote

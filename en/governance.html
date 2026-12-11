@@ -115,6 +115,13 @@
         .fa-details > summary::-webkit-details-marker { display: none; }
         .fa-details[open] .fa-chev { transform: rotate(180deg); }
         @media (prefers-reduced-motion: reduce){ .scroll-cue__dot{ animation:none; opacity:.9 } }
+        .plx { position:absolute; left:0; top:-12%; width:100%; height:124%; object-fit:cover; will-change:transform; }
+        .hero-stack { display:grid; }
+        .hero-slide { grid-area:1/1; position:relative; display:flex; align-items:center; opacity:0; visibility:hidden; transition:opacity 1s ease, visibility 0s linear 1s; }
+        .hero-slide.is-active { opacity:1; visibility:visible; transition:opacity 1s ease; }
+        .hero-dots button { width:10px; height:10px; border-radius:9999px; background:rgba(255,255,255,.45); transition:all .3s ease; }
+        .hero-dots button[aria-current="true"] { width:30px; background:#EA8512; }
+        @media (prefers-reduced-motion: reduce){ .hero-slide{ transition:none } }
         .nav-link[aria-current="page"] { color:#B82618; }
         .nav-link[aria-current="page"]::after { width:100%; }
     </style>
@@ -156,7 +163,7 @@
 <main>
 <!-- Sayfa başı -->
 <section class="relative isolate overflow-hidden pt-40 pb-16 md:pt-48 md:pb-20" id="top">
-<div class="absolute inset-0 -z-10" aria-hidden="true"><img src="../assets/bee-9712039_1280.jpg" alt="" class="w-full h-full object-cover"/><div class="absolute inset-0" style="background:linear-gradient(100deg, rgba(51,38,27,0.94) 0%, rgba(51,38,27,0.80) 50%, rgba(51,38,27,0.55) 100%)"></div></div>
+<div class="absolute inset-0 -z-10" aria-hidden="true"><img src="../assets/bee-9712039_1280.jpg" alt="" class="plx"/><div class="absolute inset-0" style="background:linear-gradient(100deg, rgba(51,38,27,0.94) 0%, rgba(51,38,27,0.80) 50%, rgba(51,38,27,0.55) 100%)"></div></div>
 <div class="max-w-[1180px] mx-auto px-7">
 <nav aria-label="Breadcrumb" class="mb-8"><ol class="flex flex-wrap items-center gap-2 text-sm text-white/60"><li><a class="hover:text-white transition-colors" href="index.html">Home</a></li><li aria-hidden="true">/</li><li class="text-white/90" aria-current="page">Governance &amp; Transparency</li></ol></nav>
 <div class="max-w-3xl">
@@ -245,5 +252,46 @@
       menuBtn.addEventListener('click', () => setMenu(menuBtn.getAttribute('aria-expanded') !== 'true'));
       mobileMenu.querySelectorAll('a').forEach(a => a.addEventListener('click', () => setMenu(false)));
     }
+</script>
+<script>
+(function(){
+  var rm = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var hs = document.querySelector('[data-hero]');
+  if (hs) {
+    var slides = [].slice.call(hs.querySelectorAll('.hero-slide')), dots = [].slice.call(hs.querySelectorAll('.hero-dots button')), cur = 0, timer = null;
+    var show = function(i){
+      cur = (i + slides.length) % slides.length;
+      slides.forEach(function(s, k){ var on = k === cur; s.classList.toggle('is-active', on); s.setAttribute('aria-hidden', on ? 'false' : 'true'); s.inert = !on; });
+      dots.forEach(function(d, k){ d.setAttribute('aria-current', k === cur ? 'true' : 'false'); });
+    };
+    var stop = function(){ if (timer) { clearInterval(timer); timer = null; } };
+    var play = function(){ if (rm || slides.length < 2) return; stop(); timer = setInterval(function(){ show(cur + 1); }, 8000); };
+    dots.forEach(function(d, k){ d.addEventListener('click', function(){ show(k); play(); }); });
+    hs.addEventListener('mouseenter', stop); hs.addEventListener('mouseleave', play);
+    hs.addEventListener('focusin', stop); hs.addEventListener('focusout', play);
+    var x0 = null;
+    hs.addEventListener('touchstart', function(e){ x0 = e.touches[0].clientX; }, {passive:true});
+    hs.addEventListener('touchend', function(e){ if (x0 === null) return; var dx = e.changedTouches[0].clientX - x0; if (Math.abs(dx) > 50) { show(cur + (dx < 0 ? 1 : -1)); play(); } x0 = null; }, {passive:true});
+    document.addEventListener('visibilitychange', function(){ if (document.hidden) stop(); else play(); });
+    show(0); play();
+  }
+  if (rm) return;
+  var els = [].slice.call(document.querySelectorAll('.plx'));
+  if (!els.length) return;
+  var ticking = false;
+  var upd = function(){
+    var vh = window.innerHeight;
+    els.forEach(function(el){
+      var r = el.parentElement.getBoundingClientRect();
+      if (r.bottom < -100 || r.top > vh + 100) return;
+      var p = (r.top + r.height / 2 - vh / 2) / (vh + r.height);
+      el.style.transform = 'translate3d(0,' + (-p * 18).toFixed(2) + '%,0)';
+    });
+    ticking = false;
+  };
+  window.addEventListener('scroll', function(){ if (!ticking) { ticking = true; requestAnimationFrame(upd); } }, {passive:true});
+  window.addEventListener('resize', upd);
+  upd();
+})();
 </script>
 </body></html>
