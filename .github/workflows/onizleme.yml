@@ -1,0 +1,52 @@
+# Geliştirme dallarındaki (claude/...) değişiklikleri canlıya dokunmadan
+# https://apikulturvakfi.org/onizleme/ adresine yükler. Arama motorlarına kapalıdır (noindex).
+# Canlı site yalnızca main dalından (yayin.yml) yüklenir.
+name: Önizleme (apikulturvakfi.org/onizleme)
+
+on:
+  push:
+    branches: ['claude/**']
+  workflow_dispatch:
+
+concurrency:
+  group: onizleme
+  cancel-in-progress: true
+
+jobs:
+  onizleme:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Şifre tanımlı mı?
+        id: kontrol
+        env:
+          FTP_PASSWORD: ${{ secrets.FTP_PASSWORD }}
+        run: |
+          if [ -z "$FTP_PASSWORD" ]; then
+            echo "::warning::FTP_PASSWORD tanımlı değil, önizleme atlandı."
+            echo "hazir=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "hazir=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - uses: actions/checkout@v4
+        if: steps.kontrol.outputs.hazir == 'true'
+
+      - name: Önizleme klasörünü hazırla (arama motorlarına kapalı)
+        if: steps.kontrol.outputs.hazir == 'true'
+        run: |
+          rsync -a --exclude '.git*' --exclude '.github' --exclude '_gelistirme' --exclude '_yayin' \
+                   --exclude 'README.md' --exclude '*.zip' --exclude 'robots.txt' --exclude 'sitemap.xml' ./ ./_yayin/
+          find _yayin -name '*.html' -exec sed -i '0,/<head>/s##<head><meta name="robots" content="noindex, nofollow"/>#' {} +
+          printf 'User-agent: *\nDisallow: /\n' > _yayin/robots.txt
+          echo "Yüklenecek dosya sayısı: $(find _yayin -type f | wc -l)"
+
+      - name: Sunucuya yükle (public_html/onizleme/)
+        if: steps.kontrol.outputs.hazir == 'true'
+        uses: SamKirkland/FTP-Deploy-Action@v4.3.5
+        with:
+          server: lin4.domainhizmetleri.com
+          username: apikulturvakfi
+          password: ${{ secrets.FTP_PASSWORD }}
+          protocol: ftps
+          local-dir: ./_yayin/
+          server-dir: public_html/onizleme/
