@@ -469,9 +469,10 @@ main += '''<div class="bg-ekru/40 border-b border-outline-variant/30"><div class
 # Tek anlatı: vakıf ve APIHOUSE birlikte; ayrı başlık yok. En altta APIHOUSE sitesine ve Gençlik Kulüplerine bağlantı.
 # Bağış tutarı vakıf ile APIHOUSE arasında netleşince eklenecek; şimdilik tutar yazılmıyor.
 KOVAN_METIN = [
-    "Apikültür Vakfı ile çevresel ve sosyal etki girişimi APIHOUSE, arıların korunması ve gelecek nesillerde arılara yönelik bilinç oluşturulması için birlikte çalışıyor.",
-    "Kovan Sahiplenme Programı’nda kurumlar ve bireyler bir kovanı ya da arı kolonisini sahiplenir. Sahiplenilen kovanın bakımı ve sağlık takibi yapılır, yerel arıcı desteklenir ve arılar hakkında bilinçlendirme eğitimleri düzenlenir.",
-    "Her sahiplenme, bir okuldaki arıcılık kulübüne de karşılık gelir. Kulübe bir kovan ve arıcı desteği sağlanır, kulüp okul ve Apikültür Vakfı iş birliğiyle kurulur. Kulüplerdeki çalışmalar programın yıl sonu raporunda paylaşılır; sahiplenmelerden vakfa aktarılan bağışlar da vakfın gençlik ve eğitim çalışmalarına destek olur.",
+    "APIHOUSE, arıların korunması, arıcılık kültürünün yaşatılması ve ekolojik farkındalığın artırılması için çalışan bir çevresel ve sosyal etki girişimidir. Kovan Sahiplenme Programı’nı Apikültür Vakfı ile birlikte yürütür.",
+    "Programda kurumlar bir kovanı, bireyler bir arı kolonisini sahiplenir. Sahiplenilen kovanın bakımı ve sağlık takibi yapılır, sahiplenme ücretinden bir pay yerel arıcıya aktarılır ve arıların dünyasını tanıtan bilinçlendirme eğitimleri düzenlenir.",
+    "Programın vakıf ayağı okullarda. Her sahiplenme, bir okuldaki arıcılık kulübüne bir kovan ve arıcı desteği sağlar. Kulüpler okul ve Apikültür Vakfı iş birliğiyle kurulur; gençler arıları kendi kovanlarının başında tanır.",
+    "Kulüplerdeki çalışmalar programın yıl sonu raporunda paylaşılır. Sahiplenmelerden vakfa aktarılan bağışlar da vakfın gençlik ve eğitim çalışmalarına destek olur.",
 ]
 KOVAN_SEC = ('<section id="kovan-sahiplenme" class="bg-background">\n'
     '<div class="relative h-[52vh] min-h-[340px] max-h-[560px] overflow-hidden flex items-end">'
@@ -482,7 +483,7 @@ KOVAN_SEC = ('<section id="kovan-sahiplenme" class="bg-background">\n'
     '<h2 class="font-headline-lg text-4xl md:text-6xl leading-[1.08]">Kovan Sahiplenme Programı</h2></div></div>\n'
     '<div class="max-w-[1180px] mx-auto px-7 py-20 md:py-24">\n'
     '<div class="max-w-3xl reveal-on-scroll">'
-    f'<p class="font-headline-md text-2xl md:text-[1.7rem] text-espresso leading-snug mb-8">{KOVAN_METIN[0]}</p>'
+    f'<p class="font-headline-md text-xl md:text-2xl text-espresso leading-snug mb-6">{KOVAN_METIN[0]}</p>'
     + ''.join(f'<p class="text-on-surface-variant text-lg leading-relaxed mb-5">{t}</p>' for t in KOVAN_METIN[1:])
     + '<div class="mt-10 flex flex-wrap items-center gap-x-8 gap-y-4">'
     '<a class="inline-flex items-center gap-2 bg-terracotta text-white px-7 py-3.5 rounded-full font-bold hover:shadow-lg transition-all" href="https://apihouse.co" target="_blank" rel="noopener">APIHOUSE’un sitesini ziyaret edin'
