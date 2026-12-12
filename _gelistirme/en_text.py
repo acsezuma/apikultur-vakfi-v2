@@ -449,10 +449,12 @@ T = {
   "APIHOUSE Hive Adoption Project",
 "2. slayt: APIHOUSE Kovan Sahiplenme Projesi":
   "Slide 2: APIHOUSE Hive Adoption Project",
-"Bir çevresel ve sosyal etki girişimi":
-  "An environmental and social impact enterprise",
-"Apikültür Vakfı iş birliğiyle yürütülen proje, arıların korunmasına, arıcılık kültürünün yaşatılmasına ve ekolojik farkındalığın artırılmasına katkı sağlar.":
-  "Run in cooperation with the Apiculture Foundation, the project helps protect bees, keep beekeeping culture alive and raise ecological awareness.",
+"Kovan Sahiplenme Projesi":
+  "Hive Adoption Project",
+"Çevresel ve sosyal etki girişimi APIHOUSE’un, Apikültür Vakfı iş birliğiyle yürüttüğü proje.":
+  "A project run by APIHOUSE, an environmental and social impact enterprise, in cooperation with the Apiculture Foundation.",
+"Kovan Sahiplenme Projesi, arıların korunmasına, arıcılık kültürünün yaşatılmasına ve ekolojik farkındalığın artırılmasına katkı sağlar.":
+  "The Hive Adoption Project helps protect bees, keep beekeeping culture alive and raise ecological awareness.",
 }
 
 # e-posta konu satırları
