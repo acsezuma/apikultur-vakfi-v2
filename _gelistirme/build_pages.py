@@ -381,7 +381,7 @@ MODEL = [("Arı Dostluk Kovanı", "Her kulüp, okulda tahsis edilen bir Arı Dos
 main += feature(0, "kulupler", "assets/img/p2-club-frame.jpg", "Kovandan çıkarılan petekli çerçeve", "groups", None,
                 "Apikültür Gençlik Kulüpleri",
                 "Okullarda arıcılık, doğa ve polinasyon üzerine öğrenmeyi destekleyen bir kulüp modeli. Gençler arıcılıkla tanışır, doğayı gözlemler ve ekip içinde öğrenir.",
-                ''.join(block(t, p, proj_link("Kovan Sahiplenme Programı", "kovan-sahiplenme") if t == "Destekçiler" else '') for t, p in MODEL),
+                ''.join(block(t, p, proj_link("APIHOUSE Kovan Sahiplenme Projesi", "kovan-sahiplenme") if t == "Destekçiler" else '') for t, p in MODEL),
                 [("Gençlik Kulübü Kurmak İstiyorum", MAILTO + "Gen%C3%A7lik%20Kul%C3%BCb%C3%BC"), ("Kulüplere Destek Olun", MAILTO + "Gen%C3%A7lik%20Kul%C3%BCb%C3%BC%20Deste%C4%9Fi")],
                 extra_top='<h3 class="font-headline-md text-2xl text-espresso mb-2">Kulüp modelinin ana hatları</h3>')
 EVENTS = [("19 Mayıs 2026", "Kulüp başvuruları", "Apikültür Gençlik Kulüpleri için başvurular açıldı. Başvuru için bizimle iletişime geçebilirsiniz."),
@@ -462,25 +462,25 @@ PROJECTS = [
 ]
 main = hero("assets/img/hero-beekeeper.jpg", "Projeler", "Projeler", "Eksenlerimizi sahaya taşıyan çalışmalar.",
             "Kurumlar, uzmanlar, okullar ve kamu kurumlarıyla birlikte projeler geliştirir ve destekleriz.",
-            [("kovan-sahiplenme", "Kovan Sahiplenme Programı")] + [(p[0], p[5]) for p in PROJECTS])
+            [("kovan-sahiplenme", "APIHOUSE Kovan Sahiplenme Projesi")] + [(p[0], p[5]) for p in PROJECTS])
 main += '''<div class="bg-ekru/40 border-b border-outline-variant/30"><div class="max-w-[1180px] mx-auto px-7 py-6 flex gap-4 items-start text-on-surface-variant"><span class="material-symbols-outlined text-terracotta shrink-0">info</span><p>Her projenin süresi, ortakları ve çıktıları yalnızca o projeye ait bilgiler olarak paylaşılır. Bu rakamlar Apikültür Vakfı’nın toplam performansı veya kurumsal etki göstergesi olarak sunulmaz.</p></div></div>
 '''
-# ---- Öne çıkan proje: Kovan Sahiplenme Programı (APIHOUSE iş birliği) ----
+# ---- Öne çıkan proje: APIHOUSE Kovan Sahiplenme Projesi (Apikültür Vakfı iş birliği) ----
 # Tek anlatı: vakıf ve APIHOUSE birlikte; ayrı başlık yok. En altta APIHOUSE sitesine ve Gençlik Kulüplerine bağlantı.
 # Bağış tutarı vakıf ile APIHOUSE arasında netleşince eklenecek; şimdilik tutar yazılmıyor.
 KOVAN_METIN = [
-    "APIHOUSE, arıların korunması, arıcılık kültürünün yaşatılması ve ekolojik farkındalığın artırılması için çalışan bir çevresel ve sosyal etki girişimidir. Kovan Sahiplenme Programı’nı Apikültür Vakfı ile birlikte yürütür.",
-    "Programda kurumlar bir kovanı, bireyler bir arı kolonisini sahiplenir. Sahiplenilen kovanın bakımı ve sağlık takibi yapılır, sahiplenme ücretinden bir pay yerel arıcıya aktarılır ve arıların dünyasını tanıtan bilinçlendirme eğitimleri düzenlenir.",
-    "Programın vakıf ayağı okullarda. Her sahiplenme, bir okuldaki arıcılık kulübüne bir kovan ve arıcı desteği sağlar. Kulüpler okul ve Apikültür Vakfı iş birliğiyle kurulur; gençler arıları kendi kovanlarının başında tanır.",
-    "Kulüplerdeki çalışmalar programın yıl sonu raporunda paylaşılır. Sahiplenmelerden vakfa aktarılan bağışlar da vakfın gençlik ve eğitim çalışmalarına destek olur.",
+    "Apikültür Vakfı iş birliğiyle yürütülen proje, arıların korunmasına, arıcılık kültürünün yaşatılmasına ve ekolojik farkındalığın artırılmasına katkı sağlar.",
+    "Projede kurumlar bir kovanı, bireyler bir arı kolonisini sahiplenir. Sahiplenilen kovanın bakımı ve sağlık takibi yapılır, sahiplenme ücretinden bir pay yerel arıcıya aktarılır ve arıların dünyasını tanıtan bilinçlendirme eğitimleri düzenlenir.",
+    "Projenin vakıf ayağı okullarda. Her sahiplenme, bir okuldaki arıcılık kulübüne bir kovan ve arıcı desteği sağlar. Kulüpler okul ve Apikültür Vakfı iş birliğiyle kurulur; gençler arıları kendi kovanlarının başında tanır.",
+    "Kulüplerdeki çalışmalar projenin yıl sonu raporunda paylaşılır. Sahiplenmelerden vakfa aktarılan bağışlar da vakfın gençlik ve eğitim çalışmalarına destek olur.",
 ]
 KOVAN_SEC = ('<section id="kovan-sahiplenme" class="bg-background">\n'
     '<div class="relative h-[52vh] min-h-[340px] max-h-[560px] overflow-hidden flex items-end">'
     '<img src="assets/img/arici-cerceve-tarla.jpg" alt="Petekli çerçeveyi tutan arıcı" class="plx"/>'
     '<div class="absolute inset-0" style="background:linear-gradient(0deg, rgba(51,38,27,0.90), rgba(51,38,27,0.30) 70%)"></div>'
     '<div class="relative max-w-[1180px] mx-auto px-7 w-full pb-12 text-white reveal-on-scroll">'
-    '<p class="text-amber font-semibold text-lg mb-3">APIHOUSE iş birliğiyle</p>'
-    '<h2 class="font-headline-lg text-4xl md:text-6xl leading-[1.08]">Kovan Sahiplenme Programı</h2></div></div>\n'
+    '<h2 class="font-headline-lg text-4xl md:text-6xl leading-[1.08]">APIHOUSE Kovan Sahiplenme Projesi</h2>'
+    '<p class="mt-4 text-white/80 text-lg md:text-xl">Bir çevresel ve sosyal etki girişimi</p></div></div>\n'
     '<div class="max-w-[1180px] mx-auto px-7 py-20 md:py-24">\n'
     '<div class="max-w-3xl reveal-on-scroll">'
     f'<p class="font-headline-md text-xl md:text-2xl text-espresso leading-snug mb-6">{KOVAN_METIN[0]}</p>'

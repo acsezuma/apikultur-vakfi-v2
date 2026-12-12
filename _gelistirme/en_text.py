@@ -427,30 +427,32 @@ T = {
   "Adopt a hive,",
 "arılara destek olun.":
   "support the bees.",
-"Kovan Sahiplenme Programı’nda her sahiplenme, bir okuldaki arıcılık kulübüne kovan ve arıcı desteği sağlar.":
-  "In the Hive Adoption Programme, every adoption gives a school beekeeping club a hive and a beekeeper’s support.",
-"Kovan Sahiplenme Programı":
-  "Hive Adoption Programme",
 "Öne çıkanlar":
   "Highlights",
 "Petekli çerçeveyi tutan arıcı":
   "Beekeeper holding a honeycomb frame",
 "1. slayt: Apikültür Vakfı":
   "Slide 1: Apiculture Foundation",
-"2. slayt: Kovan Sahiplenme Programı":
-  "Slide 2: Hive Adoption Programme",
 "Yeni":
   "New",
 "APIHOUSE’un sitesini ziyaret edin":
   "visit the APIHOUSE website",
-"APIHOUSE, arıların korunması, arıcılık kültürünün yaşatılması ve ekolojik farkındalığın artırılması için çalışan bir çevresel ve sosyal etki girişimidir. Kovan Sahiplenme Programı’nı Apikültür Vakfı ile birlikte yürütür.":
-  "APIHOUSE is an environmental and social impact enterprise working to protect bees, keep beekeeping culture alive and raise ecological awareness. It runs the Hive Adoption Programme together with the Apiculture Foundation.",
-"Programda kurumlar bir kovanı, bireyler bir arı kolonisini sahiplenir. Sahiplenilen kovanın bakımı ve sağlık takibi yapılır, sahiplenme ücretinden bir pay yerel arıcıya aktarılır ve arıların dünyasını tanıtan bilinçlendirme eğitimleri düzenlenir.":
-  "In the programme, companies adopt a hive and individuals adopt a bee colony. The adopted hive is cared for and its health monitored, a share of the adoption fee goes to the local beekeeper, and awareness training introduces people to the world of bees.",
-"Programın vakıf ayağı okullarda. Her sahiplenme, bir okuldaki arıcılık kulübüne bir kovan ve arıcı desteği sağlar. Kulüpler okul ve Apikültür Vakfı iş birliğiyle kurulur; gençler arıları kendi kovanlarının başında tanır.":
-  "The Foundation’s part of the programme takes place in schools. Every adoption gives a school beekeeping club a hive and a beekeeper’s support. Clubs are set up in cooperation between the school and the Apiculture Foundation, and young people get to know bees at their own hive.",
-"Kulüplerdeki çalışmalar programın yıl sonu raporunda paylaşılır. Sahiplenmelerden vakfa aktarılan bağışlar da vakfın gençlik ve eğitim çalışmalarına destek olur.":
-  "The clubs’ work is shared in the programme’s year-end report. Donations passed on to the Foundation from adoptions also support its youth and education work.",
+"Projede kurumlar bir kovanı, bireyler bir arı kolonisini sahiplenir. Sahiplenilen kovanın bakımı ve sağlık takibi yapılır, sahiplenme ücretinden bir pay yerel arıcıya aktarılır ve arıların dünyasını tanıtan bilinçlendirme eğitimleri düzenlenir.":
+  "In the project, companies adopt a hive and individuals adopt a bee colony. The adopted hive is cared for and its health monitored, a share of the adoption fee goes to the local beekeeper, and awareness training introduces people to the world of bees.",
+"Projenin vakıf ayağı okullarda. Her sahiplenme, bir okuldaki arıcılık kulübüne bir kovan ve arıcı desteği sağlar. Kulüpler okul ve Apikültür Vakfı iş birliğiyle kurulur; gençler arıları kendi kovanlarının başında tanır.":
+  "The Foundation’s part of the project takes place in schools. Every adoption gives a school beekeeping club a hive and a beekeeper’s support. Clubs are set up in cooperation between the school and the Apiculture Foundation, and young people get to know bees at their own hive.",
+"Kulüplerdeki çalışmalar projenin yıl sonu raporunda paylaşılır. Sahiplenmelerden vakfa aktarılan bağışlar da vakfın gençlik ve eğitim çalışmalarına destek olur.":
+  "The clubs’ work is shared in the project’s year-end report. Donations passed on to the Foundation from adoptions also support its youth and education work.",
+"Kovan Sahiplenme Projesi’nde her sahiplenme, Apikültür Vakfı iş birliğiyle bir okuldaki arıcılık kulübüne kovan ve arıcı desteği sağlar.":
+  "In the Hive Adoption Project, every adoption gives a school beekeeping club a hive and a beekeeper’s support, in cooperation with the Apiculture Foundation.",
+"APIHOUSE Kovan Sahiplenme Projesi":
+  "APIHOUSE Hive Adoption Project",
+"2. slayt: APIHOUSE Kovan Sahiplenme Projesi":
+  "Slide 2: APIHOUSE Hive Adoption Project",
+"Bir çevresel ve sosyal etki girişimi":
+  "An environmental and social impact enterprise",
+"Apikültür Vakfı iş birliğiyle yürütülen proje, arıların korunmasına, arıcılık kültürünün yaşatılmasına ve ekolojik farkındalığın artırılmasına katkı sağlar.":
+  "Run in cooperation with the Apiculture Foundation, the project helps protect bees, keep beekeeping culture alive and raise ecological awareness.",
 }
 
 # e-posta konu satırları

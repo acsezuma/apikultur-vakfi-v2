@@ -57,7 +57,7 @@ GORSEL_JS = r'''<script>
 '''
 idx = once(idx, '</body></html>', GORSEL_JS + '</body></html>', "gorsel-js")
 
-# ---- 1) Giriş: iki slayt (vakıf + Kovan Sahiplenme Programı) ----
+# ---- 1) Giriş: iki slayt (vakıf + APIHOUSE Kovan Sahiplenme Projesi) ----
 HERO_OPEN = '<section class="relative min-h-[90vh] flex items-center pt-32 pb-16 overflow-hidden" id="top">\n'
 i = idx.index(HERO_OPEN); j = idx.index('</section>\n', i)
 hero_in = idx[i + len(HERO_OPEN):j]
@@ -74,14 +74,14 @@ SLAYT2 = f'''<div class="hero-slide" aria-hidden="true" inert>
 <div class="max-w-3xl">
 <p class="text-amber font-semibold text-lg mb-5">APIHOUSE iş birliğiyle</p>
 <h2 class="font-display-hero text-display-hero-mobile md:text-display-hero text-white mb-8 leading-[1.05]">Bir kovan sahiplenin, <span class="text-amber">arılara destek olun.</span></h2>
-<p class="font-body-lede text-white/85 mb-10 max-w-2xl">Kovan Sahiplenme Programı’nda her sahiplenme, bir okuldaki arıcılık kulübüne kovan ve arıcı desteği sağlar.</p>
+<p class="font-body-lede text-white/85 mb-10 max-w-2xl">Kovan Sahiplenme Projesi’nde her sahiplenme, Apikültür Vakfı iş birliğiyle bir okuldaki arıcılık kulübüne kovan ve arıcı desteği sağlar.</p>
 <a class="pointer-events-auto inline-flex items-center gap-2 bg-amber text-espresso px-9 py-4 rounded-full font-bold text-lg hover:shadow-xl hover:-translate-y-1 transition-all group" href="projeler.html#kovan-sahiplenme">Projeyi İncele {ARROW}</a>
 </div>
 </div>
 </div>
 '''
 DOTS = ('<div class="absolute inset-x-0 bottom-8 z-20"><div class="max-w-[1180px] mx-auto px-7 flex items-center gap-2.5 hero-dots">'
-        '<button type="button" aria-label="1. slayt: Apikültür Vakfı"></button><button type="button" aria-label="2. slayt: Kovan Sahiplenme Programı"></button></div></div>\n')
+        '<button type="button" aria-label="1. slayt: Apikültür Vakfı"></button><button type="button" aria-label="2. slayt: APIHOUSE Kovan Sahiplenme Projesi"></button></div></div>\n')
 idx = idx[:i] + ('<section class="relative min-h-[90vh] overflow-hidden hero-stack" id="top" data-hero aria-roledescription="carousel" aria-label="Öne çıkanlar">\n'
                  '<div class="hero-slide is-active">\n' + bg1 + content1 + '</div>\n' + SLAYT2 + DOTS + cue) + idx[j:]
 
@@ -98,13 +98,13 @@ def bant(img):
 idx = once(idx, '<!-- Gençlik & Uluslararası Temsil -->\n', bant("arici-cerceve-gokyuzu.jpg") + '<!-- Gençlik & Uluslararası Temsil -->\n', "bant-1")
 idx = once(idx, '<!-- Ulusal & Uluslararası İş Birlikleri -->\n', bant("pembe-cicek-ari.jpg") + '<!-- Ulusal & Uluslararası İş Birlikleri -->\n', "bant-2")
 
-# ---- 4) Ana sayfa proje kartları: Kovan Sahiplenme Programı ilk sırada (3 + 3 düzen) ----
+# ---- 4) Ana sayfa proje kartları: APIHOUSE Kovan Sahiplenme Projesi ilk sırada (3 + 3 düzen) ----
 KART_ILK = '<a href="projeler.html#ari-dostum" class="group block reveal-on-scroll'
 idx = once(idx, KART_ILK,
            '<a href="projeler.html#kovan-sahiplenme" class="group block reveal-on-scroll shrink-0 basis-[80%] sm:basis-[46%] md:basis-auto snap-start lg:col-span-2">'
            '<div class="overflow-hidden rounded-2xl mb-6 h-72 relative"><img alt="Petekli çerçeveyi tutan arıcı" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700" src="assets/img/arici-cerceve-tarla.jpg"/>'
            '<span class="absolute top-4 right-4 text-[11px] font-bold px-3 py-1 rounded-full bg-white/90 text-espresso">Yeni</span></div>'
-           '<h3 class="font-headline-md text-xl mb-3 text-espresso">Kovan Sahiplenme Programı</h3>'
+           '<h3 class="font-headline-md text-xl mb-3 text-espresso">APIHOUSE Kovan Sahiplenme Projesi</h3>'
            '<span class="mt-4 inline-flex items-center gap-1.5 text-terracotta text-sm font-bold">Projeyi İncele <span class="material-symbols-outlined text-[18px] group-hover:translate-x-1 transition-transform">arrow_forward</span></span></a>\n'
            + KART_ILK, "kart-kovan")
 idx = once(idx, 'snap-start lg:col-span-2 lg:col-start-2">', 'snap-start lg:col-span-2">', "kart-duzen")
