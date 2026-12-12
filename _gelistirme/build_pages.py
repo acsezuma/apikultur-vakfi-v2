@@ -170,8 +170,7 @@ def shell(fname, title, desc, crumb, main):
     h = re.sub(r'<script type="application/ld\+json">.*?</script>', lambda m: ld, h, flags=re.S)
     h = h.replace('    </style>', '        .nav-link[aria-current="page"] { color:#B82618; }\n        .nav-link[aria-current="page"]::after { width:100%; }\n    </style>')
     hd = to_home(HEADER)
-    if f'<a {NAVC} href="{fname}">' in hd:
-        hd = once(hd, f'<a {NAVC} href="{fname}">', f'<a {NAVC} href="{fname}" aria-current="page">', "active " + fname)
+    if f'<a {MOBC} href="{fname}">' in hd:
         hd = once(hd, f'<a {MOBC} href="{fname}">', f'<a {MOBC.replace("text-espresso", "text-terracotta")} href="{fname}" aria-current="page">', "mob-active " + fname)
     page = (h + '</head>\n<body class="bg-background text-on-background font-body-md overflow-x-hidden selection:bg-terracotta/10 selection:text-terracotta">\n'
             + hd + '<main>\n' + main + '</main>\n' + to_home(FOOTER))

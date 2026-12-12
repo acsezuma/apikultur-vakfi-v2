@@ -108,3 +108,25 @@ idx = once(idx, KART_ILK,
            '<span class="mt-4 inline-flex items-center gap-1.5 text-terracotta text-sm font-bold">Projeyi İncele <span class="material-symbols-outlined text-[18px] group-hover:translate-x-1 transition-transform">arrow_forward</span></span></a>\n'
            + KART_ILK, "kart-kovan")
 idx = once(idx, 'snap-start lg:col-span-2 lg:col-start-2">', 'snap-start lg:col-span-2">', "kart-duzen")
+
+# ---- 5) Header: menü her ekran boyutunda hamburger (Aralık 2026) ----
+# Header'da yalnızca logo, EN/TR, Bağış Yap ve menü düğmesi kalır. Masaüstünde menü sağa yaslı bir panel olarak açılır.
+idx, n = re.subn(r'<nav class="hidden xl:flex items-center gap-4">.*?</nav>\n', '', idx, count=1, flags=re.S)
+if n != 1: print("!! masaüstü menü", n); sys.exit(1)
+idx = once(idx, 'aria-expanded="false" class="xl:hidden inline-flex items-center justify-center w-10 h-10',
+           'aria-expanded="false" aria-controls="mobile-menu" class="inline-flex items-center justify-center w-10 h-10', "menu-btn")
+idx = once(idx, '<div id="mobile-menu" class="xl:hidden fixed inset-x-0 top-24 z-[99] bg-white backdrop-blur-md border-b border-outline-variant/20 shadow-xl origin-top ',
+           '<div id="mobile-menu" class="fixed inset-x-0 top-24 z-[99] lg:inset-x-auto lg:right-[max(1.75rem,calc(50vw_-_562px))] lg:top-[5.75rem] lg:w-[380px] lg:rounded-3xl lg:border lg:origin-top-right bg-white backdrop-blur-md border-b border-outline-variant/20 shadow-xl origin-top ', "menu-panel")
+idx = once(idx, '<a class="mt-4 inline-flex items-center justify-center bg-terracotta text-white px-6 py-3.5 rounded-full font-bold" href="#destek">Bağış Yap</a>',
+           '<a class="mt-4 lg:hidden inline-flex items-center justify-center bg-terracotta text-white px-6 py-3.5 rounded-full font-bold" href="#destek">Bağış Yap</a>', "menu-bagis")
+MENU_JS = r"""<script>
+(function(){
+  var b = document.getElementById('menu-btn'), m = document.getElementById('mobile-menu');
+  if (!b || !m) return;
+  var acik = function(){ return b.getAttribute('aria-expanded') === 'true'; };
+  document.addEventListener('keydown', function(e){ if (e.key === 'Escape' && acik()) { b.click(); b.focus(); } });
+  document.addEventListener('click', function(e){ if (acik() && !m.contains(e.target) && !b.contains(e.target)) b.click(); });
+})();
+</script>
+"""
+idx = once(idx, '</body></html>', MENU_JS + '</body></html>', "menu-js")

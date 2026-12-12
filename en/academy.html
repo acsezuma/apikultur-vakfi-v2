@@ -131,23 +131,13 @@
 <header class="fixed top-0 w-full z-[100] transition-all duration-500 bg-white/85 backdrop-blur-md border-b border-outline-variant/20">
 <div class="max-w-[1180px] mx-auto flex justify-between items-center px-5 sm:px-7 h-24">
 <a class="flex items-center" href="index.html" aria-label="Apiculture Foundation home"><img alt="Apiculture Foundation" class="h-14 w-auto object-contain" src="../assets/logo-en.svg"/></a>
-<nav class="hidden xl:flex items-center gap-4">
-<a class="nav-link text-[12px] font-semibold text-espresso uppercase tracking-wide" href="about.html">About</a>
-<a class="nav-link text-[12px] font-semibold text-espresso uppercase tracking-wide" href="areas-of-work.html">Our Work</a>
-<a class="nav-link text-[12px] font-semibold text-espresso uppercase tracking-wide" href="youth.html">Youth</a>
-<a class="nav-link text-[12px] font-semibold text-espresso uppercase tracking-wide" href="academy.html" aria-current="page">Academy</a>
-<a class="nav-link text-[12px] font-semibold text-espresso uppercase tracking-wide" href="future.html">Apiculture Future</a>
-<a class="nav-link text-[12px] font-semibold text-espresso uppercase tracking-wide" href="projects.html">Projects</a>
-<a class="nav-link text-[12px] font-semibold text-espresso uppercase tracking-wide" href="governance.html">Governance</a>
-<a class="nav-link text-[12px] font-semibold text-espresso uppercase tracking-wide" href="index.html#iletisim">Contact</a>
-</nav>
 <div class="flex items-center gap-1.5 sm:gap-3">
 <a href="../akademi.html" hreflang="tr" lang="tr" title="Türkçe" aria-label="Türkçe sürüm" class="inline-flex items-center justify-center w-10 h-10 sm:w-11 sm:h-11 rounded-full border border-outline-variant/60 text-espresso text-[12px] font-bold tracking-wider hover:border-terracotta hover:text-terracotta transition-colors">TR</a>
 <a href="index.html#destek" class="whitespace-nowrap bg-terracotta text-white px-4 sm:px-7 py-3.5 rounded-full font-bold text-sm tracking-wide shadow-lg shadow-terracotta/20 hover:scale-[1.02] active:scale-95 transition-all">Donate</a>
-<button id="menu-btn" type="button" aria-label="Open or close the menu" aria-expanded="false" class="xl:hidden inline-flex items-center justify-center w-10 h-10 sm:w-11 sm:h-11 rounded-full text-espresso hover:bg-ekru transition-colors"><span class="material-symbols-outlined text-[28px]">menu</span></button></div>
+<button id="menu-btn" type="button" aria-label="Open or close the menu" aria-expanded="false" aria-controls="mobile-menu" class="inline-flex items-center justify-center w-10 h-10 sm:w-11 sm:h-11 rounded-full text-espresso hover:bg-ekru transition-colors"><span class="material-symbols-outlined text-[28px]">menu</span></button></div>
 </div>
 </header>
-<div id="mobile-menu" class="xl:hidden fixed inset-x-0 top-24 z-[99] bg-white backdrop-blur-md border-b border-outline-variant/20 shadow-xl origin-top scale-y-0 opacity-0 pointer-events-none transition-all duration-300">
+<div id="mobile-menu" class="fixed inset-x-0 top-24 z-[99] lg:inset-x-auto lg:right-[max(1.75rem,calc(50vw_-_562px))] lg:top-[5.75rem] lg:w-[380px] lg:rounded-3xl lg:border lg:origin-top-right bg-white backdrop-blur-md border-b border-outline-variant/20 shadow-xl origin-top scale-y-0 opacity-0 pointer-events-none transition-all duration-300">
 <nav class="max-w-[1180px] mx-auto px-7 py-5 flex flex-col">
 <a class="py-3.5 border-b border-outline-variant/15 text-espresso font-semibold uppercase tracking-wider text-sm" href="about.html">About</a>
 <a class="py-3.5 border-b border-outline-variant/15 text-espresso font-semibold uppercase tracking-wider text-sm" href="areas-of-work.html">Our Areas of Work</a>
@@ -157,7 +147,7 @@
 <a class="py-3.5 border-b border-outline-variant/15 text-espresso font-semibold uppercase tracking-wider text-sm" href="projects.html">Projects</a>
 <a class="py-3.5 border-b border-outline-variant/15 text-espresso font-semibold uppercase tracking-wider text-sm" href="governance.html">Governance &amp; Transparency</a>
 <a class="py-3.5 border-b border-outline-variant/15 text-espresso font-semibold uppercase tracking-wider text-sm" href="index.html#iletisim">Contact</a>
-<a class="mt-4 inline-flex items-center justify-center bg-terracotta text-white px-6 py-3.5 rounded-full font-bold" href="index.html#destek">Donate</a>
+<a class="mt-4 lg:hidden inline-flex items-center justify-center bg-terracotta text-white px-6 py-3.5 rounded-full font-bold" href="index.html#destek">Donate</a>
 </nav>
 </div>
 <main>
@@ -293,6 +283,15 @@
   window.addEventListener('scroll', function(){ if (!ticking) { ticking = true; requestAnimationFrame(upd); } }, {passive:true});
   window.addEventListener('resize', upd);
   upd();
+})();
+</script>
+<script>
+(function(){
+  var b = document.getElementById('menu-btn'), m = document.getElementById('mobile-menu');
+  if (!b || !m) return;
+  var acik = function(){ return b.getAttribute('aria-expanded') === 'true'; };
+  document.addEventListener('keydown', function(e){ if (e.key === 'Escape' && acik()) { b.click(); b.focus(); } });
+  document.addEventListener('click', function(e){ if (acik() && !m.contains(e.target) && !b.contains(e.target)) b.click(); });
 })();
 </script>
 </body></html>
