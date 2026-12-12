@@ -441,40 +441,14 @@ T = {
   "Slide 2: Hive Adoption Programme",
 "Yeni":
   "New",
-"Çevresel ve sosyal etki girişimi":
-  "An environmental and social impact enterprise",
-"APIHOUSE, Apikültür Vakfı ile iş birliği içinde çalışan bir çevresel ve sosyal etki girişimidir. Arıların korunması, arıcılık kültürünün yaşatılması ve ekolojik farkındalığın artırılması konusunda vakfın değerlerini paylaşır.":
-  "APIHOUSE is an environmental and social impact enterprise working in cooperation with the Apiculture Foundation. It shares the Foundation’s values on protecting bees, keeping beekeeping culture alive and raising ecological awareness.",
-"Kurumsal Kovan Sahiplenme ve Bireysel Arı Kolonisi Sahiplenme projeleriyle arıların korunmasına ve yerel arıcıların desteklenmesine katkı sağlar, arıların dünyasını daha geniş kitlelerle buluşturur.":
-  "Through its Corporate Hive Adoption and Individual Bee Colony Adoption projects, it helps protect bees and support local beekeepers, and brings the world of bees to a wider audience.",
-"Arılar hakkında bilinçlendirme eğitimleri düzenler; gençlerde ekolojik farkındalık oluşturmayı ve yeni nesil arı elçileri yetiştirmeyi hedefler.":
-  "It runs awareness training about bees and aims to build ecological awareness among young people and raise a new generation of bee ambassadors.",
-"Programdaki katkımız":
-  "Our contribution to the programme",
-"Her kovan sahiplenmesi, bir okuldaki arıcılık kulübüne karşılık gelir. Sahiplenme kapsamında kulübe bir kovan ve arıcı desteği sağlanır.":
-  "Every hive adoption corresponds to a beekeeping club at a school. Each adoption gives the club a hive and a beekeeper’s support.",
-"Kulüpler, okullar ve Apikültür Vakfı iş birliğiyle kurulur. Kulüplerde yürütülen çalışmalar programın yıl sonu raporunda paylaşılır.":
-  "Clubs are set up in cooperation between schools and the Apiculture Foundation. The clubs’ work is shared in the programme’s year-end report.",
-"Sahiplenmelerden vakfa aktarılan bağışlar, vakfın gençlik ve eğitim çalışmalarına destek olur.":
-  "Donations passed on to the Foundation from adoptions support its youth and education work.",
-"Birlikte":
-  "Together",
-"Arılar korunur":
-  "Bees are protected",
-"Sahiplenilen kovanın bir yıl boyunca bakımı ve sağlık takibi yapılır.":
-  "The adopted hive is cared for and its health monitored for a full year.",
-"Yerel arıcı desteklenir":
-  "Local beekeepers are supported",
-"Sahiplenme ücretinden bir pay kovanın arıcısına aktarılır.":
-  "A share of the adoption fee goes to the hive’s beekeeper.",
-"Gençler arıyı tanır":
-  "Young people get to know bees",
-"Okul kulüplerinde gençler arıları kendi kovanlarının başında öğrenir.":
-  "In school clubs, young people learn about bees at their own hive.",
-"Programın ayrıntıları ve kovan sahiplenmek için":
-  "For programme details and to adopt a hive,",
 "APIHOUSE’un sitesini ziyaret edin":
   "visit the APIHOUSE website",
+"Apikültür Vakfı ile çevresel ve sosyal etki girişimi APIHOUSE, arıların korunması ve gelecek nesillerde arılara yönelik bilinç oluşturulması için birlikte çalışıyor.":
+  "The Apiculture Foundation and APIHOUSE, an environmental and social impact enterprise, work together to protect bees and build awareness of bees among future generations.",
+"Kovan Sahiplenme Programı’nda kurumlar ve bireyler bir kovanı ya da arı kolonisini sahiplenir. Sahiplenilen kovanın bakımı ve sağlık takibi yapılır, yerel arıcı desteklenir ve arılar hakkında bilinçlendirme eğitimleri düzenlenir.":
+  "In the Hive Adoption Programme, companies and individuals adopt a hive or a bee colony. The adopted hive is cared for and its health monitored, the local beekeeper is supported, and awareness training about bees is organised.",
+"Her sahiplenme, bir okuldaki arıcılık kulübüne de karşılık gelir. Kulübe bir kovan ve arıcı desteği sağlanır, kulüp okul ve Apikültür Vakfı iş birliğiyle kurulur. Kulüplerdeki çalışmalar programın yıl sonu raporunda paylaşılır; sahiplenmelerden vakfa aktarılan bağışlar da vakfın gençlik ve eğitim çalışmalarına destek olur.":
+  "Every adoption also corresponds to a beekeeping club at a school. The club receives a hive and a beekeeper’s support, and is set up in cooperation between the school and the Apiculture Foundation. The clubs’ work is shared in the programme’s year-end report, and donations passed on to the Foundation from adoptions support its youth and education work.",
 }
 
 # e-posta konu satırları

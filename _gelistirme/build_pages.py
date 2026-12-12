@@ -466,42 +466,29 @@ main = hero("assets/img/hero-beekeeper.jpg", "Projeler", "Projeler", "Eksenlerim
 main += '''<div class="bg-ekru/40 border-b border-outline-variant/30"><div class="max-w-[1180px] mx-auto px-7 py-6 flex gap-4 items-start text-on-surface-variant"><span class="material-symbols-outlined text-terracotta shrink-0">info</span><p>Her projenin süresi, ortakları ve çıktıları yalnızca o projeye ait bilgiler olarak paylaşılır. Bu rakamlar Apikültür Vakfı’nın toplam performansı veya kurumsal etki göstergesi olarak sunulmaz.</p></div></div>
 '''
 # ---- Öne çıkan proje: Kovan Sahiplenme Programı (APIHOUSE iş birliği) ----
-# Paralel akış: APIHOUSE ne yapar | Vakıf ne yapar, altta birlikte ortaya çıkan sonuç, en altta APIHOUSE sitesine bağlantı.
+# Tek anlatı: vakıf ve APIHOUSE birlikte; ayrı başlık yok. En altta APIHOUSE sitesine ve Gençlik Kulüplerine bağlantı.
 # Bağış tutarı vakıf ile APIHOUSE arasında netleşince eklenecek; şimdilik tutar yazılmıyor.
-def sutun(baslik, alt, paras, renk, ek=''):
-    return (f'<div class="border-t-2 {renk} pt-7"><h3 class="font-headline-md text-2xl md:text-3xl text-espresso mb-1">{baslik}</h3>'
-            f'<p class="text-sm text-on-surface-variant mb-6">{alt}</p>'
-            + ''.join(f'<p class="text-on-surface-variant text-lg leading-relaxed mb-4">{t}</p>' for t in paras) + ek + '</div>')
-BIRLIKTE = [("Arılar korunur", "Sahiplenilen kovanın bir yıl boyunca bakımı ve sağlık takibi yapılır."),
-            ("Yerel arıcı desteklenir", "Sahiplenme ücretinden bir pay kovanın arıcısına aktarılır."),
-            ("Gençler arıyı tanır", "Okul kulüplerinde gençler arıları kendi kovanlarının başında öğrenir.")]
+KOVAN_METIN = [
+    "Apikültür Vakfı ile çevresel ve sosyal etki girişimi APIHOUSE, arıların korunması ve gelecek nesillerde arılara yönelik bilinç oluşturulması için birlikte çalışıyor.",
+    "Kovan Sahiplenme Programı’nda kurumlar ve bireyler bir kovanı ya da arı kolonisini sahiplenir. Sahiplenilen kovanın bakımı ve sağlık takibi yapılır, yerel arıcı desteklenir ve arılar hakkında bilinçlendirme eğitimleri düzenlenir.",
+    "Her sahiplenme, bir okuldaki arıcılık kulübüne de karşılık gelir. Kulübe bir kovan ve arıcı desteği sağlanır, kulüp okul ve Apikültür Vakfı iş birliğiyle kurulur. Kulüplerdeki çalışmalar programın yıl sonu raporunda paylaşılır; sahiplenmelerden vakfa aktarılan bağışlar da vakfın gençlik ve eğitim çalışmalarına destek olur.",
+]
 KOVAN_SEC = ('<section id="kovan-sahiplenme" class="bg-background">\n'
     '<div class="relative h-[52vh] min-h-[340px] max-h-[560px] overflow-hidden flex items-end">'
     '<img src="assets/img/arici-cerceve-tarla.jpg" alt="Petekli çerçeveyi tutan arıcı" class="plx"/>'
-    '<div class="absolute inset-0" style="background:linear-gradient(0deg, rgba(51,38,27,0.88), rgba(51,38,27,0.25) 70%)"></div>'
+    '<div class="absolute inset-0" style="background:linear-gradient(0deg, rgba(51,38,27,0.90), rgba(51,38,27,0.30) 70%)"></div>'
     '<div class="relative max-w-[1180px] mx-auto px-7 w-full pb-12 text-white reveal-on-scroll">'
     '<p class="text-amber font-semibold text-lg mb-3">APIHOUSE iş birliğiyle</p>'
     '<h2 class="font-headline-lg text-4xl md:text-6xl leading-[1.08]">Kovan Sahiplenme Programı</h2></div></div>\n'
     '<div class="max-w-[1180px] mx-auto px-7 py-20 md:py-24">\n'
-    '<div class="grid lg:grid-cols-2 gap-12 lg:gap-16 reveal-on-scroll">'
-    + sutun("APIHOUSE", "Çevresel ve sosyal etki girişimi",
-            ["APIHOUSE, Apikültür Vakfı ile iş birliği içinde çalışan bir çevresel ve sosyal etki girişimidir. Arıların korunması, arıcılık kültürünün yaşatılması ve ekolojik farkındalığın artırılması konusunda vakfın değerlerini paylaşır.",
-             "Kurumsal Kovan Sahiplenme ve Bireysel Arı Kolonisi Sahiplenme projeleriyle arıların korunmasına ve yerel arıcıların desteklenmesine katkı sağlar, arıların dünyasını daha geniş kitlelerle buluşturur.",
-             "Arılar hakkında bilinçlendirme eğitimleri düzenler; gençlerde ekolojik farkındalık oluşturmayı ve yeni nesil arı elçileri yetiştirmeyi hedefler."], "border-amber")
-    + sutun("Apikültür Vakfı", "Programdaki katkımız",
-            ["Her kovan sahiplenmesi, bir okuldaki arıcılık kulübüne karşılık gelir. Sahiplenme kapsamında kulübe bir kovan ve arıcı desteği sağlanır.",
-             "Kulüpler, okullar ve Apikültür Vakfı iş birliğiyle kurulur. Kulüplerde yürütülen çalışmalar programın yıl sonu raporunda paylaşılır.",
-             "Sahiplenmelerden vakfa aktarılan bağışlar, vakfın gençlik ve eğitim çalışmalarına destek olur."], "border-terracotta",
-            f'<a class="mt-2 inline-flex items-center gap-2 text-terracotta font-bold group" href="genclik.html#kulupler">Apikültür Gençlik Kulüpleri {ARROW}</a>')
-    + '</div>\n'
-    '<div class="mt-16 rounded-3xl bg-ekru/50 border border-outline-variant/30 p-8 md:p-10 reveal-on-scroll">'
-    '<h3 class="font-headline-md text-2xl text-espresso mb-8">Birlikte</h3><div class="grid md:grid-cols-3 gap-8">'
-    + ''.join(f'<div><h4 class="font-headline-md text-xl text-espresso mb-2">{t}</h4><p class="text-on-surface-variant leading-relaxed">{p}</p></div>' for t, p in BIRLIKTE)
-    + '</div></div>\n'
-    '<p class="mt-12 text-on-surface-variant text-lg reveal-on-scroll">Programın ayrıntıları ve kovan sahiplenmek için '
-    '<a class="inline-flex items-center gap-1 text-terracotta font-bold hover:underline underline-offset-4" href="https://apihouse.co" target="_blank" rel="noopener">APIHOUSE’un sitesini ziyaret edin'
-    '<span class="material-symbols-outlined text-[18px]">arrow_outward</span></a></p>\n'
-    '</div>\n</section>\n')
+    '<div class="max-w-3xl reveal-on-scroll">'
+    f'<p class="font-headline-md text-2xl md:text-[1.7rem] text-espresso leading-snug mb-8">{KOVAN_METIN[0]}</p>'
+    + ''.join(f'<p class="text-on-surface-variant text-lg leading-relaxed mb-5">{t}</p>' for t in KOVAN_METIN[1:])
+    + '<div class="mt-10 flex flex-wrap items-center gap-x-8 gap-y-4">'
+    '<a class="inline-flex items-center gap-2 bg-terracotta text-white px-7 py-3.5 rounded-full font-bold hover:shadow-lg transition-all" href="https://apihouse.co" target="_blank" rel="noopener">APIHOUSE’un sitesini ziyaret edin'
+    '<span class="material-symbols-outlined text-[18px]">arrow_outward</span></a>'
+    f'<a class="inline-flex items-center gap-2 text-terracotta font-bold group" href="genclik.html#kulupler">Apikültür Gençlik Kulüpleri {ARROW}</a>'
+    '</div></div>\n</div>\n</section>\n')
 main += KOVAN_SEC
 for k, p in enumerate(PROJECTS):
     info = block("İlgili faaliyet ekseni", f'<a class="text-terracotta font-semibold hover:underline underline-offset-4" href="faaliyet.html#{p[8][1]}">{p[8][0]}</a>')
