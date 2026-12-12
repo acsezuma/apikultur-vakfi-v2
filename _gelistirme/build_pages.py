@@ -469,10 +469,10 @@ main += '''<div class="bg-ekru/40 border-b border-outline-variant/30"><div class
 # Tek anlatı: vakıf ve APIHOUSE birlikte; ayrı başlık yok. En altta APIHOUSE sitesine ve Gençlik Kulüplerine bağlantı.
 # Bağış tutarı vakıf ile APIHOUSE arasında netleşince eklenecek; şimdilik tutar yazılmıyor.
 KOVAN_METIN = [
-    "Kovan Sahiplenme Projesi, arıların korunmasına, arıcılık kültürünün yaşatılmasına ve ekolojik farkındalığın artırılmasına katkı sağlar.",
-    "Projede kurumlar bir kovanı, bireyler bir arı kolonisini sahiplenir. Sahiplenilen kovanın bakımı ve sağlık takibi yapılır, sahiplenme ücretinden bir pay yerel arıcıya aktarılır ve arıların dünyasını tanıtan bilinçlendirme eğitimleri düzenlenir.",
-    "Projenin vakıf ayağı okullarda. Her sahiplenme, bir okuldaki arıcılık kulübüne bir kovan ve arıcı desteği sağlar. Kulüpler okul ve Apikültür Vakfı iş birliğiyle kurulur; gençler arıları kendi kovanlarının başında tanır.",
-    "Kulüplerdeki çalışmalar projenin yıl sonu raporunda paylaşılır. Sahiplenmelerden vakfa aktarılan bağışlar da vakfın gençlik ve eğitim çalışmalarına destek olur.",
+    "Kovan Sahiplenme Projesi; arıların korunmasına, arıcılık kültürünün yaşatılmasına ve ekolojik farkındalığın büyümesine kalıcı bir katkı sunmak için yola çıktı.",
+    "Projede kurumlar bir kovanı, bireyler ise bir arı kolonisini sahiplenir. Sahiplenilen kovanın bir yıl boyunca bakımı özenle yapılır, sağlığı takip edilir; sahiplenme ücretinden bir pay da o kovanın başındaki yerel arıcıya ulaşır. Düzenlenen eğitimlerle arıların gizemli dünyası daha yakından tanınır.",
+    "Projenin vakıf ayağı ise okullarda. Her sahiplenme, bir okuldaki arıcılık kulübüne de bir kovan ve arıcı desteği olarak yansır. Kulüpler okul ve Apikültür Vakfı iş birliğiyle kurulur; gençler de arılarla kendi kovanlarının başında tanışır.",
+    "Yıl sonunda kulüplerde yaşananlar projenin raporunda paylaşılır. Sahiplenmelerden vakfa aktarılan bağışlar da vakfın gençlik ve eğitim çalışmalarına güç katar. Böylece tek bir kovanın etkisi, doğadan bir okul sınıfına kadar uzanır.",
 ]
 KOVAN_SEC = ('<section id="kovan-sahiplenme" class="bg-background">\n'
     '<div class="relative h-[52vh] min-h-[340px] max-h-[560px] overflow-hidden flex items-end">'
@@ -481,7 +481,7 @@ KOVAN_SEC = ('<section id="kovan-sahiplenme" class="bg-background">\n'
     '<div class="relative max-w-[1180px] mx-auto px-7 w-full pb-12 text-white reveal-on-scroll">'
     '<p class="font-headline-md text-2xl md:text-3xl text-amber mb-2">APIHOUSE</p>'
     '<h2 class="font-headline-lg text-4xl md:text-6xl leading-[1.08]">Kovan Sahiplenme Projesi</h2>'
-    '<p class="mt-5 text-white/85 text-lg md:text-xl max-w-2xl">Çevresel ve sosyal etki girişimi APIHOUSE’un, Apikültür Vakfı iş birliğiyle yürüttüğü proje.</p></div></div>\n'
+    '<p class="mt-5 text-white/85 text-lg md:text-xl max-w-2xl">Çevresel ve sosyal etki girişimi APIHOUSE ile Apikültür Vakfı, arılar ve gelecek nesiller için bu projede bir araya geliyor.</p></div></div>\n'
     '<div class="max-w-[1180px] mx-auto px-7 py-20 md:py-24">\n'
     '<div class="max-w-3xl reveal-on-scroll">'
     f'<p class="font-headline-md text-xl md:text-2xl text-espresso leading-snug mb-6">{KOVAN_METIN[0]}</p>'
