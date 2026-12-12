@@ -455,6 +455,7 @@ T = {
   "At the end of the year, what happened in the clubs is shared in the project report. Donations passed on to the Foundation from adoptions also strengthen its youth and education work. In this way, the impact of a single hive reaches all the way from nature to a school classroom.",
 "Çevresel ve sosyal etki girişimi APIHOUSE ile Apikültür Vakfı, arılar ve gelecek nesiller için bu projede bir araya geliyor.":
   "APIHOUSE, an environmental and social impact enterprise, and the Apiculture Foundation come together in this project for bees and for future generations.",
+"APIHOUSE logosu": "APIHOUSE logo",
 }
 
 # e-posta konu satırları
